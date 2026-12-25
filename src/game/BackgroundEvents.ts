@@ -75,17 +75,18 @@ export class BackgroundEvents {
     this.viewH = viewH;
     const prefix = `ch${this.chapterId}` as 'ch1' | 'ch2' | 'ch3' | 'ch4';
     const grade = CHAPTER_GRADING[this.chapterId] ?? CHAPTER_GRADING[1];
-    const spanW = Math.max(1400, viewW * 1.5);
+    const ox = -600;
+    const spanW = Math.max(2800, viewW * 2.6);
     const isWebGL = this.scene.renderer.type === Phaser.WEBGL;
 
     // 1. Sky backdrop (scrollFactor 0.04)
-    this.skyTile = this.scene.add.tileSprite(0, 0, spanW, ROAD_METRICS.farEdgeY + 20, `${prefix}_sky`);
+    this.skyTile = this.scene.add.tileSprite(ox, -60, spanW, ROAD_METRICS.farEdgeY + 90, `${prefix}_sky`);
     this.skyTile.setOrigin(0, 0).setScrollFactor(0, 1).setDepth(DEPTHS.SKY).setTint(grade.skyTint);
 
-    // 2. Subtle atmospheric storm/cloud noise drift strip (0.09x)
-    this.stormOverlay = this.scene.add.tileSprite(0, 0, spanW, 200, ATLAS_META.key, 'fx_smoke_puff');
+    // 2. Subtle atmospheric storm/cloud drift strip (standalone seamless texture — zero atlas bleed!)
+    this.stormOverlay = this.scene.add.tileSprite(ox, -20, spanW, 180, 'fx_mist_tile');
     this.stormOverlay.setOrigin(0, 0).setScrollFactor(0, 1).setDepth(DEPTHS.SKY + 2);
-    this.stormOverlay.setAlpha(this.chapterId === 2 ? 0.14 : 0.09).setTint(grade.fogColor);
+    this.stormOverlay.setAlpha(this.chapterId === 2 ? 0.24 : 0.16).setTint(grade.fogColor);
 
     // 3. Empirical World3D diorama probe (OP-04 Ultra ONLY, WebGL ONLY, matte brutalist distant monoliths!)
     if (this.chapterId === 4 && this.profile.useWorld3d && isWebGL) {
@@ -102,27 +103,27 @@ export class BackgroundEvents {
     this.skyFlashGfx = this.scene.add.graphics().setScrollFactor(0, 1).setDepth(DEPTHS.LIVING_SKY_EVENTS);
 
     // 5. Far parallax silhouettes (0.28x) + atmospheric depth haze
-    this.farTile = this.scene.add.tileSprite(0, 26, spanW, ROAD_METRICS.farEdgeY - 8, `${prefix}_far`);
+    this.farTile = this.scene.add.tileSprite(ox, 22, spanW, ROAD_METRICS.farEdgeY - 4, `${prefix}_far`);
     this.farTile.setOrigin(0, 0).setScrollFactor(0, 1).setDepth(DEPTHS.FAR_PARALLAX);
-    this.farTile.setAlpha(0.92);
+    this.farTile.setAlpha(0.95);
 
     this.farHaze = this.scene.add
-      .rectangle(0, 0, spanW, ROAD_METRICS.farEdgeY + 40, grade.fogColor, grade.fogAlpha)
+      .rectangle(ox, -60, spanW, ROAD_METRICS.farEdgeY + 110, grade.fogColor, grade.fogAlpha)
       .setOrigin(0, 0)
       .setScrollFactor(0, 1)
       .setDepth(DEPTHS.FAR_HAZE);
 
     // 6. Near parallax ruins/refinery/citadel walls (0.58x) + subtle separating haze
-    this.nearTile = this.scene.add.tileSprite(0, 52, spanW, ROAD_METRICS.farEdgeY - 26, `${prefix}_near`);
+    this.nearTile = this.scene.add.tileSprite(ox, 48, spanW, ROAD_METRICS.farEdgeY - 22, `${prefix}_near`);
     this.nearTile.setOrigin(0, 0).setScrollFactor(0, 1).setDepth(DEPTHS.NEAR_PARALLAX);
 
-    // Low rolling road mist band hugging far shoulder
-    this.mistTile = this.scene.add.tileSprite(0, ROAD_METRICS.farEdgeY - 34, spanW, 56, ATLAS_META.key, 'fx_smoke_puff');
+    // Low rolling road mist band hugging far shoulder (standalone seamless texture!)
+    this.mistTile = this.scene.add.tileSprite(ox, ROAD_METRICS.farEdgeY - 44, spanW, 68, 'fx_mist_tile');
     this.mistTile.setOrigin(0, 0).setScrollFactor(0, 1).setDepth(DEPTHS.ROAD_MIST);
-    this.mistTile.setAlpha(this.chapterId === 2 ? 0.24 : 0.13).setTint(grade.fogColor);
+    this.mistTile.setAlpha(this.chapterId === 2 ? 0.34 : 0.20).setTint(grade.fogColor);
 
     this.nearHaze = this.scene.add
-      .rectangle(0, 0, spanW, ROAD_METRICS.farEdgeY + 40, grade.fogColor, grade.fogAlpha * 0.42)
+      .rectangle(ox, -60, spanW, ROAD_METRICS.farEdgeY + 110, grade.fogColor, grade.fogAlpha * 0.36)
       .setOrigin(0, 0)
       .setScrollFactor(0, 1)
       .setDepth(DEPTHS.NEAR_HAZE);
@@ -246,7 +247,7 @@ export class BackgroundEvents {
     this.dustMode = 'emitter';
     this.dustEmitter = this.scene.add.particles(0, 0, ATLAS_META.key, {
       frame: 'fx_glow_soft',
-      emitZone: { type: 'random', source: new Phaser.Geom.Rectangle(0, 0, spanW, viewH) },
+      emitZone: { type: 'random', source: new Phaser.Geom.Rectangle(-600, 0, spanW, viewH) },
       speedX: { min: -75, max: -24 },
       speedY: { min: 6, max: 32 },
       scale: { start: 0.05, end: 0.015 },
@@ -342,23 +343,15 @@ export class BackgroundEvents {
       this.flareGlow.setScale(2.1 + Math.sin(timeSec * 6.5) * 0.14);
     }
 
-    // 5. Swaying severed power cables + periodic sparks (OP-02 / OP-03 / OP-04)
+    // 5. Periodic subtle industrial sparks anchored near the lower parapet (no unanchored floating sky wires — BUG-021)
     this.wirePhase += dt * 1.9;
     this.wireGfx.clear();
-    if (this.chapterId >= 2) {
-      const sway = Math.sin(this.wirePhase) * 8;
-      this.wireGfx.lineStyle(2, 0x16181c, 0.85);
-      const ax = (340 - (cameraScrollX * 0.58) % 640 + 640) % 640;
-      this.wireGfx.beginPath();
-      this.wireGfx.moveTo(ax, 0);
-      this.wireGfx.lineTo(ax + sway * 0.5, 48);
-      this.wireGfx.lineTo(ax + sway, 98);
-      this.wireGfx.strokePath();
-
+    if (this.chapterId >= 3) {
       this.sparkTimer -= dt;
       if (this.sparkTimer <= 0) {
-        this.sparkTimer = 2.4 + Math.random() * 3.8;
-        this.sparkEmitter.explode(6, ax + sway, 98);
+        this.sparkTimer = 2.8 + Math.random() * 4.2;
+        const ax = (340 - (cameraScrollX * 0.58) % 640 + 640) % 640;
+        this.sparkEmitter.explode(6, ax, ROAD_METRICS.farEdgeY - 46);
       }
     }
 
@@ -382,14 +375,14 @@ export class BackgroundEvents {
   public resize(width: number, height: number): void {
     this.viewW = width;
     this.viewH = height;
-    const spanW = Math.max(1400, width * 1.5);
-    this.skyTile?.setSize(spanW, ROAD_METRICS.farEdgeY + 20);
-    this.stormOverlay?.setSize(spanW, 200);
-    this.farTile?.setSize(spanW, ROAD_METRICS.farEdgeY - 8);
-    this.farHaze?.setSize(spanW, ROAD_METRICS.farEdgeY + 40);
-    this.nearTile?.setSize(spanW, ROAD_METRICS.farEdgeY - 26);
+    const spanW = Math.max(2800, width * 2.6);
+    this.skyTile?.setSize(spanW, ROAD_METRICS.farEdgeY + 90);
+    this.stormOverlay?.setSize(spanW, 220);
+    this.farTile?.setSize(spanW, ROAD_METRICS.farEdgeY - 4);
+    this.farHaze?.setSize(spanW, ROAD_METRICS.farEdgeY + 110);
+    this.nearTile?.setSize(spanW, ROAD_METRICS.farEdgeY - 22);
     this.mistTile?.setSize(spanW, 56);
-    this.nearHaze?.setSize(spanW, ROAD_METRICS.farEdgeY + 40);
+    this.nearHaze?.setSize(spanW, ROAD_METRICS.farEdgeY + 110);
   }
 
   public destroy(): void {

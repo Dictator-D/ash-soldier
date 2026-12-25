@@ -551,7 +551,7 @@ export class GameScene extends Phaser.Scene {
     this.pInCover = false;
     this.pCoyote = 0;
     this.pJumpBuf = 0;
-    this.pInvuln = 0;
+    this.pInvuln = 1.4;
     this.pHitFlash = 0;
     this.pRecoilOff = 0;
     this.pRecoilLift = 0;
@@ -601,7 +601,10 @@ export class GameScene extends Phaser.Scene {
     this.grenades = this.maxGrenades;
     this.reloading = false;
     this.reloadTimer = 0;
-    this.camTargetX = Math.max(0, spawnX - 240);
+    const baseZoom = Math.max(0.5, this.scale.height / PHYSICS.VIRTUAL_HEIGHT);
+    const viewW = this.scale.width / Math.max(0.01, baseZoom);
+    const leftShift = (this.scale.width - viewW) * 0.5;
+    this.camTargetX = (spawnX - viewW * 0.30 + 30) - leftShift;
     this.camCurrentX = this.camTargetX;
     this.camZoom = 1.0;
     this.trauma = 0;
@@ -748,7 +751,9 @@ export class GameScene extends Phaser.Scene {
         alive: true,
       };
       const rig = new PhaserRig(this, se.type, DEPTHS.ENEMIES, this.profile.useLighting, this.profile.useSelfShadow);
+      rig.setVisible(false);
       const shadow = createContactShadow(this, se.x, floorY + 2, se.type === 'heavy' ? 62 : 52, 14);
+      shadow.setVisible(false);
       const laserGfx = se.type === 'rocket' ? this.add.graphics().setDepth(DEPTHS.VFX - 1) : undefined;
       this.enemies.push({ actor, rig, shadow, laserGfx });
     }
@@ -855,9 +860,11 @@ export class GameScene extends Phaser.Scene {
 
   private updateLobbyAmbient(dt: number): void {
     this.pBreath += dt;
-    // Ground Major Arash heroically inside OP-01's highway center!
-    this.px = 590;
-    this.py = PHYSICS.GROUND_Y;
+    // Only pin hero stance in open road during Lobby ('title'), never override spawn during 'briefing'!
+    if (this.mode === 'title') {
+      this.px = 815;
+      this.py = PHYSICS.GROUND_Y;
+    }
     this.pFacing = 1;
     this.playerRig.update(
       this.px,
@@ -870,7 +877,7 @@ export class GameScene extends Phaser.Scene {
         airBlend: 0,
         vy: 0,
         vx: 0,
-        aimAngleWorld: -0.05 + Math.sin(this.lobbyTime * 0.65) * 0.04,
+        aimAngleWorld: -0.04 + Math.sin(this.lobbyTime * 0.65) * 0.04,
         recoilOffset: 0,
         recoilLift: 0,
         landDip: 0,
@@ -885,12 +892,14 @@ export class GameScene extends Phaser.Scene {
     );
     updateContactShadow(this.playerShadow, this.px, this.py, PHYSICS.GROUND_Y + 2, 58, 16);
 
-    const viewW = this.cameras.main.width / Math.max(0.01, this.cameras.main.zoom);
-    // Shift camera slightly left so Arash frames heroically on the RIGHT negative space away from left command rail!
-    this.camCurrentX = Math.max(0, this.px - viewW * 0.66 + Math.sin(this.lobbyTime * 0.25) * 32);
-    this.cameras.main.setScroll(this.camCurrentX, 0);
+    const cam = this.cameras.main;
+    const viewW = cam.width / Math.max(0.01, cam.zoom);
+    // Keep Arash heroically framed on the right half away from the left command rail & inside full road asphalt!
+    this.camCurrentX = Math.max(0, this.px - viewW * 0.65 + Math.sin(this.lobbyTime * 0.25) * 28);
+    const vertOffset = (PHYSICS.VIRTUAL_HEIGHT - this.scale.height / Math.max(0.01, cam.zoom)) * 0.5;
+    cam.setScroll(this.camCurrentX, -vertOffset);
     if (this.keyLight) {
-      this.keyLight.setPosition(this.px + 60, 160);
+      this.keyLight.setPosition(this.px + 75, 190);
     }
     this.bg.update(dt, this.camCurrentX, this.lobbyTime);
     this.road.updateForegroundParallax(this.camCurrentX);
@@ -2005,13 +2014,17 @@ export class GameScene extends Phaser.Scene {
     this.updateCameraScale();
 
     const viewW = this.scale.width / Math.max(0.01, cam.zoom);
-    // Keep Arash safely inside [26% .. 70%] viewport width — NEVER trapped beneath Left Move Joystick!
-    const safeLead = isBoss ? viewW * 0.34 : viewW * 0.38;
-    let desiredX = this.px - safeLead + this.pFacing * (isBoss ? 25 : 70);
+    const leftShift = (this.scale.width - viewW) * 0.5;
+    // Keep Arash safely inside [28% .. 70%] viewport width — NEVER trapped beneath Left Move Joystick or Jump button (BUG-019)!
+    const targetFrac = isBoss ? 0.34 : 0.30;
+    let desiredWorldLeft = this.px - viewW * targetFrac + this.pFacing * (isBoss ? 18 : 30);
     const activeZone = this.chapter.zones[this.zoneIdx];
-    const minCam = isBoss ? Math.min(activeZone.minX - 60, this.px - viewW * 0.28) : 0;
-    const maxCam = Math.max(0, this.chapter.levelWidth - viewW);
-    desiredX = Math.max(minCam, Math.min(maxCam, desiredX));
+    const minWorldLeft = isBoss
+      ? Math.min(activeZone.minX - 60, this.px - viewW * 0.28)
+      : Math.min(-240, this.px - viewW * 0.30);
+    const maxWorldLeft = Math.max(minWorldLeft, this.chapter.levelWidth - viewW + 140);
+    desiredWorldLeft = Math.max(minWorldLeft, Math.min(maxWorldLeft, desiredWorldLeft));
+    const desiredX = desiredWorldLeft - leftShift;
 
     this.camCurrentX += (desiredX - this.camCurrentX) * Math.min(1, dt * PHYSICS.CAMERA_SMOOTH_X);
     // Trauma damped spring shake

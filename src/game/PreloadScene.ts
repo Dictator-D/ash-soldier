@@ -62,8 +62,9 @@ export class PreloadScene extends Phaser.Scene {
       ATLAS_META.jsonUrl,
     );
 
-    // 2. Matte gunmetal NineSlice panel texture for WorldHudScene
+    // 2. Matte gunmetal NineSlice panel texture for WorldHudScene + standalone seamless mist tile
     this.load.image('ui_panel_9slice', ATLAS_META.nineSliceUrl);
+    this.load.image('fx_mist_tile', './assets/env/fx_mist_tile.webp');
 
     // 3. All 4 chapters: sky, far, near, centered 2.5D road (+ normal map!), and foreground stanchions
     for (const ch of ['ch1', 'ch2', 'ch3', 'ch4'] as const) {

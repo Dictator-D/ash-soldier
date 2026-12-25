@@ -169,8 +169,8 @@ export function setupCameraPostFx(
     concussionBlur = camera.filters.external.addBlur(0, 1.4, 1.4, 0, 0xffffff, 2);
     concussionBlur.setActive(false);
 
-    // 5. Matte vignette + low-HP pulse
-    vignette = camera.filters.external.addVignette(0.5, 0.5, 0.62, grade.vignetteStrength);
+    // 5. Soft matte edge vignette (wide radius so sky & road stay clear!) + low-HP pulse
+    vignette = camera.filters.external.addVignette(0.5, 0.5, 0.92, grade.vignetteStrength);
   }
 
   let concussionTimer = 0;
@@ -184,9 +184,9 @@ export function setupCameraPostFx(
     applyLowHp(hpFrac: number) {
       if (!vignette) return;
       const danger = hpFrac < 0.35 ? (0.35 - hpFrac) / 0.35 : 0;
-      const pulse = danger > 0 ? Math.sin(performance.now() * 0.009) * 0.08 * danger : 0;
-      vignette.strength = grade.vignetteStrength + danger * 0.28 + pulse;
-      vignette.radius = 0.62 - danger * 0.14;
+      const pulse = danger > 0 ? Math.sin(performance.now() * 0.009) * 0.07 * danger : 0;
+      vignette.strength = grade.vignetteStrength + danger * 0.30 + pulse;
+      vignette.radius = 0.92 - danger * 0.22;
     },
     triggerConcussion(ms = 75) {
       concussionTimer = Math.max(concussionTimer, ms / 1000);

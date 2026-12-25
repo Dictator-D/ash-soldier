@@ -12,9 +12,9 @@ export const DEPTHS = {
   NEAR_PARALLAX: 35,
   ROAD_MIST: 42,
   NEAR_HAZE: 46,
-  WALKWAY_PILLARS: 50,
   ROAD_DECK: 60,         // farShoulder + roadBackAsphalt + midLane + nearLaneAsphalt + curb
   BAKED_DECALS: 64,      // DynamicTexture scorch/craters/skids (perspective-squashed ellipses!)
+  WALKWAY_PILLARS: 66,   // structural steel columns anchored visibly onto midLaneY!
   SHADOWS: 68,           // MULTIPLY ambient-occlusion contact shadows (setLighting(false)!)
   REAR_PROPS: 72,        // far-band decorative barrels/barricades (scale ~0.92)
   WALKWAYS: 78,
@@ -77,10 +77,10 @@ export class RoadRenderer {
   public build(platforms: Array<{ x: number; y: number; w: number }>): void {
     const roadTexKey = `${this.chapterKey}_road`;
     const fgTexKey = `${this.chapterKey}_fg`;
-    const totalW = this.levelWidth + 600;
+    const totalW = this.levelWidth + 1200;
 
-    // 1. Centered 2.5D highway / road deck TileSprite spanning entire 4-zone chapter
-    this.roadTile = this.scene.add.tileSprite(-300, ROAD_METRICS.roadTopY, totalW, ROAD_METRICS.roadHeight, roadTexKey);
+    // 1. Centered 2.5D highway / road deck TileSprite spanning entire 4-zone chapter with wide zoom-out bleed
+    this.roadTile = this.scene.add.tileSprite(-600, ROAD_METRICS.roadTopY, totalW, ROAD_METRICS.roadHeight, roadTexKey);
     this.roadTile.setOrigin(0, 0).setDepth(DEPTHS.ROAD_DECK);
     if (this.useLighting) {
       this.roadTile.setLighting(true);
@@ -141,8 +141,8 @@ export class RoadRenderer {
     }
 
     // 4. Fast-scrolling foreground curb stanchions & low barbed-wire tips (1.15x depth!)
-    const viewW = Math.max(1280, this.scene.scale.width * 1.4);
-    this.fgTile = this.scene.add.tileSprite(0, PHYSICS.VIRTUAL_HEIGHT - 56, viewW, 56, fgTexKey);
+    const viewW = Math.max(2800, this.scene.scale.width * 2.6);
+    this.fgTile = this.scene.add.tileSprite(-600, PHYSICS.VIRTUAL_HEIGHT - 56, viewW, 56, fgTexKey);
     this.fgTile.setOrigin(0, 0).setScrollFactor(0, 1).setDepth(DEPTHS.FOREGROUND_CURB).setAlpha(0.86);
     this.fgTile.setLighting(false);
 
