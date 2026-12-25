@@ -143,35 +143,35 @@ export const CHAPTERS: ChapterConfig[] = [
     groundKey: 'ch1_ground',
     platforms: [
       // Zone 1: low skirmish deck + right flank perch
-      { x: 420, y: 330, w: 230 },
-      { x: 890, y: 326, w: 210 },
+      { x: 420, y: 302, w: 230 },
+      { x: 890, y: 298, w: 210 },
       // Zone 2: twin staggered tactical decks
-      { x: 1520, y: 328, w: 260 },
-      { x: 2040, y: 324, w: 220 },
-      { x: 2390, y: 332, w: 195 },
+      { x: 1520, y: 300, w: 260 },
+      { x: 2040, y: 296, w: 220 },
+      { x: 2390, y: 304, w: 195 },
       // Zone 3: heavy gauntlet multi-span walkways
-      { x: 2920, y: 325, w: 280 },
-      { x: 3440, y: 330, w: 260 },
+      { x: 2920, y: 297, w: 280 },
+      { x: 3440, y: 302, w: 260 },
       // Zone 4: flanking left vantage strictly left of Tank patrol (4140+240=4380 << 4680-172=4508!)
-      { x: 4140, y: 328, w: 240 },
+      { x: 4140, y: 300, w: 240 },
     ],
     enemies: [
       // Zone 1
       { zoneIdx: 0, type: 'rifleman', x: 580 },
       { zoneIdx: 0, type: 'rifleman', x: 820 },
-      { zoneIdx: 0, type: 'grenadier', x: 990, y: 326 },
+      { zoneIdx: 0, type: 'grenadier', x: 990, y: 298 },
       { zoneIdx: 0, type: 'rifleman', x: 1170 },
       // Zone 2
-      { zoneIdx: 1, type: 'rifleman', x: 1590, y: 328 },
+      { zoneIdx: 1, type: 'rifleman', x: 1590, y: 300 },
       { zoneIdx: 1, type: 'heavy', x: 1840 },
-      { zoneIdx: 1, type: 'rifleman', x: 2120, y: 324 },
+      { zoneIdx: 1, type: 'rifleman', x: 2120, y: 296 },
       { zoneIdx: 1, type: 'grenadier', x: 2380 },
       { zoneIdx: 1, type: 'rifleman', x: 2560 },
       // Zone 3
       { zoneIdx: 2, type: 'heavy', x: 2970 },
-      { zoneIdx: 2, type: 'rocket', x: 3060, y: 325 },
+      { zoneIdx: 2, type: 'rocket', x: 3060, y: 297 },
       { zoneIdx: 2, type: 'rifleman', x: 3320 },
-      { zoneIdx: 2, type: 'grenadier', x: 3560, y: 330 },
+      { zoneIdx: 2, type: 'grenadier', x: 3560, y: 302 },
       { zoneIdx: 2, type: 'heavy', x: 3780 },
       { zoneIdx: 2, type: 'elite', x: 3910 },
     ],
@@ -179,28 +179,28 @@ export const CHAPTERS: ChapterConfig[] = [
       // Zone 1
       { type: 'sandbag', x: 310 },
       { type: 'crate', x: 510, drop: 'ammo' },
-      { type: 'intel', x: 530, y: 330, dossierId: 'ch1_intel_1' },
+      { type: 'intel', x: 530, y: 302, dossierId: 'ch1_intel_1' },
       { type: 'barrel', x: 740 },
       { type: 'sandbag', x: 1030 },
       // Zone 2 (Shotgun field cache unlock!)
       { type: 'crate', x: 1480, drop: 'medkit' },
       { type: 'sandbag', x: 1710 },
-      { type: 'weapon_cache', x: 1640, y: 328, weaponUnlock: 'shotgun' },
+      { type: 'weapon_cache', x: 1640, y: 300, weaponUnlock: 'shotgun' },
       { type: 'barrel', x: 1940 },
-      { type: 'intel', x: 2150, y: 324, dossierId: 'ch1_intel_2' },
+      { type: 'intel', x: 2150, y: 296, dossierId: 'ch1_intel_2' },
       { type: 'sandbag', x: 2310 },
-      { type: 'medkit', x: 2490, y: 332 },
+      { type: 'medkit', x: 2490, y: 304 },
       // Zone 3
       { type: 'barrel', x: 2880 },
       { type: 'sandbag', x: 3180 },
       { type: 'crate', x: 3380, drop: 'ammo' },
-      { type: 'intel', x: 3560, y: 330, dossierId: 'ch1_intel_3' },
+      { type: 'intel', x: 3560, y: 302, dossierId: 'ch1_intel_3' },
       { type: 'barrel', x: 3690 },
       { type: 'medkit', x: 3860 },
       // Zone 4 boss arena supply
       { type: 'sandbag', x: 4230 },
-      { type: 'ammo', x: 4195, y: 328 },
-      { type: 'medkit', x: 4325, y: 328 },
+      { type: 'ammo', x: 4195, y: 300 },
+      { type: 'medkit', x: 4325, y: 300 },
     ],
     radios: [
       {
@@ -297,61 +297,61 @@ export const CHAPTERS: ChapterConfig[] = [
     groundKey: 'ch2_ground',
     platforms: [
       // Zone 1
-      { x: 380, y: 326, w: 250 },
-      { x: 840, y: 332, w: 240 },
+      { x: 380, y: 298, w: 250 },
+      { x: 840, y: 304, w: 240 },
       // Zone 2
-      { x: 1480, y: 328, w: 220 },
-      { x: 1930, y: 324, w: 270 },
-      { x: 2410, y: 330, w: 210 },
+      { x: 1480, y: 300, w: 220 },
+      { x: 1930, y: 296, w: 270 },
+      { x: 2410, y: 302, w: 210 },
       // Zone 3
-      { x: 2940, y: 328, w: 240 },
-      { x: 3420, y: 324, w: 280 },
+      { x: 2940, y: 300, w: 240 },
+      { x: 3420, y: 296, w: 280 },
       // Zone 4 Gunship hovers cleanly overhead (y=198..235) well above flanking decks (y=328)!
-      { x: 4160, y: 328, w: 240 },
-      { x: 4920, y: 328, w: 230 },
+      { x: 4160, y: 300, w: 240 },
+      { x: 4920, y: 300, w: 230 },
     ],
     enemies: [
       // Zone 1
       { zoneIdx: 0, type: 'rifleman', x: 540 },
-      { zoneIdx: 0, type: 'rocket', x: 960, y: 332 },
+      { zoneIdx: 0, type: 'rocket', x: 960, y: 304 },
       { zoneIdx: 0, type: 'grenadier', x: 1160 },
       // Zone 2
       { zoneIdx: 1, type: 'heavy', x: 1580 },
       { zoneIdx: 1, type: 'elite', x: 1860 },
-      { zoneIdx: 1, type: 'rifleman', x: 2050, y: 324 },
+      { zoneIdx: 1, type: 'rifleman', x: 2050, y: 296 },
       { zoneIdx: 1, type: 'rocket', x: 2340 },
-      { zoneIdx: 1, type: 'grenadier', x: 2550, y: 330 },
+      { zoneIdx: 1, type: 'grenadier', x: 2550, y: 302 },
       // Zone 3
-      { zoneIdx: 2, type: 'elite', x: 2990, y: 328 },
+      { zoneIdx: 2, type: 'elite', x: 2990, y: 300 },
       { zoneIdx: 2, type: 'heavy', x: 3220 },
-      { zoneIdx: 2, type: 'rocket', x: 3560, y: 324 },
+      { zoneIdx: 2, type: 'rocket', x: 3560, y: 296 },
       { zoneIdx: 2, type: 'heavy', x: 3790 },
       { zoneIdx: 2, type: 'elite', x: 3940 },
     ],
     props: [
       // Zone 1
       { type: 'sandbag', x: 310 },
-      { type: 'intel', x: 500, y: 326, dossierId: 'ch2_intel_1' },
+      { type: 'intel', x: 500, y: 298, dossierId: 'ch2_intel_1' },
       { type: 'barrel', x: 700 },
       { type: 'crate', x: 1020, drop: 'ammo' },
       // Zone 2 (HMG field cache unlock!)
       { type: 'sandbag', x: 1450 },
-      { type: 'weapon_cache', x: 1590, y: 328, weaponUnlock: 'hmg' },
+      { type: 'weapon_cache', x: 1590, y: 300, weaponUnlock: 'hmg' },
       { type: 'barrel', x: 1790 },
-      { type: 'intel', x: 2060, y: 324, dossierId: 'ch2_intel_2' },
+      { type: 'intel', x: 2060, y: 296, dossierId: 'ch2_intel_2' },
       { type: 'medkit', x: 2260 },
       { type: 'crate', x: 2500, drop: 'medkit' },
       // Zone 3
       { type: 'sandbag', x: 2880 },
       { type: 'barrel', x: 3110 },
       { type: 'crate', x: 3320, drop: 'ammo' },
-      { type: 'intel', x: 3560, y: 324, dossierId: 'ch2_intel_3' },
+      { type: 'intel', x: 3560, y: 296, dossierId: 'ch2_intel_3' },
       { type: 'barrel', x: 3690 },
       { type: 'sandbag', x: 3870 },
       // Zone 4
       { type: 'sandbag', x: 4250 },
-      { type: 'ammo', x: 4215, y: 328 },
-      { type: 'medkit', x: 5040, y: 328 },
+      { type: 'ammo', x: 4215, y: 300 },
+      { type: 'medkit', x: 5040, y: 300 },
     ],
     radios: [
       {
@@ -448,62 +448,62 @@ export const CHAPTERS: ChapterConfig[] = [
     groundKey: 'ch3_ground',
     platforms: [
       // Zone 1
-      { x: 420, y: 330, w: 210 },
-      { x: 860, y: 325, w: 260 },
+      { x: 420, y: 302, w: 210 },
+      { x: 860, y: 297, w: 260 },
       // Zone 2
-      { x: 1510, y: 328, w: 270 },
-      { x: 2020, y: 330, w: 210 },
-      { x: 2400, y: 324, w: 220 },
+      { x: 1510, y: 300, w: 270 },
+      { x: 2020, y: 302, w: 210 },
+      { x: 2400, y: 296, w: 220 },
       // Zone 3
-      { x: 2940, y: 326, w: 250 },
-      { x: 3440, y: 330, w: 270 },
+      { x: 2940, y: 298, w: 250 },
+      { x: 3440, y: 302, w: 270 },
       // Zone 4 left vantage strictly outside Goliath patrol (4160+250=4410 << 4720-108=4612!)
-      { x: 4160, y: 328, w: 250 },
+      { x: 4160, y: 300, w: 250 },
     ],
     enemies: [
       // Zone 1
       { zoneIdx: 0, type: 'grenadier', x: 560 },
       { zoneIdx: 0, type: 'heavy', x: 800 },
-      { zoneIdx: 0, type: 'elite', x: 980, y: 325 },
+      { zoneIdx: 0, type: 'elite', x: 980, y: 297 },
       { zoneIdx: 0, type: 'rocket', x: 1180 },
       // Zone 2
       { zoneIdx: 1, type: 'heavy', x: 1580 },
-      { zoneIdx: 1, type: 'rifleman', x: 1710, y: 328 },
-      { zoneIdx: 1, type: 'elite', x: 2090, y: 330 },
+      { zoneIdx: 1, type: 'rifleman', x: 1710, y: 300 },
+      { zoneIdx: 1, type: 'elite', x: 2090, y: 302 },
       { zoneIdx: 1, type: 'grenadier', x: 2340 },
-      { zoneIdx: 1, type: 'rocket', x: 2530, y: 324 },
+      { zoneIdx: 1, type: 'rocket', x: 2530, y: 296 },
       // Zone 3
       { zoneIdx: 2, type: 'elite', x: 2990 },
       { zoneIdx: 2, type: 'heavy', x: 3180 },
       { zoneIdx: 2, type: 'grenadier', x: 3420 },
-      { zoneIdx: 2, type: 'rocket', x: 3590, y: 330 },
+      { zoneIdx: 2, type: 'rocket', x: 3590, y: 302 },
       { zoneIdx: 2, type: 'heavy', x: 3820 },
       { zoneIdx: 2, type: 'elite', x: 3960 },
     ],
     props: [
       // Zone 1
       { type: 'sandbag', x: 320 },
-      { type: 'intel', x: 520, y: 330, dossierId: 'ch3_intel_1' },
+      { type: 'intel', x: 520, y: 302, dossierId: 'ch3_intel_1' },
       { type: 'barrel', x: 670 },
       { type: 'barrel', x: 920 },
       { type: 'crate', x: 1090, drop: 'ammo' },
       // Zone 2
       { type: 'sandbag', x: 1470 },
       { type: 'barrel', x: 1840 },
-      { type: 'intel', x: 2110, y: 330, dossierId: 'ch3_intel_2' },
+      { type: 'intel', x: 2110, y: 302, dossierId: 'ch3_intel_2' },
       { type: 'crate', x: 2290, drop: 'medkit' },
       { type: 'barrel', x: 2490 },
       // Zone 3
       { type: 'sandbag', x: 2880 },
       { type: 'barrel', x: 3080 },
       { type: 'ammo', x: 3260 },
-      { type: 'intel', x: 3580, y: 330, dossierId: 'ch3_intel_3' },
+      { type: 'intel', x: 3580, y: 302, dossierId: 'ch3_intel_3' },
       { type: 'barrel', x: 3720 },
       { type: 'medkit', x: 3880 },
       // Zone 4
       { type: 'sandbag', x: 4240 },
-      { type: 'ammo', x: 4215, y: 328 },
-      { type: 'medkit', x: 4345, y: 328 },
+      { type: 'ammo', x: 4215, y: 300 },
+      { type: 'medkit', x: 4345, y: 300 },
     ],
     radios: [
       {
@@ -600,34 +600,34 @@ export const CHAPTERS: ChapterConfig[] = [
     groundKey: 'ch4_ground',
     platforms: [
       // Zone 1
-      { x: 400, y: 328, w: 230 },
-      { x: 890, y: 324, w: 250 },
+      { x: 400, y: 300, w: 230 },
+      { x: 890, y: 296, w: 250 },
       // Zone 2
-      { x: 1520, y: 326, w: 250 },
-      { x: 2010, y: 332, w: 230 },
-      { x: 2410, y: 325, w: 220 },
+      { x: 1520, y: 298, w: 250 },
+      { x: 2010, y: 304, w: 230 },
+      { x: 2410, y: 297, w: 220 },
       // Zone 3
-      { x: 2960, y: 328, w: 260 },
-      { x: 3460, y: 324, w: 270 },
+      { x: 2960, y: 300, w: 260 },
+      { x: 3460, y: 296, w: 270 },
       // Zone 4 flanking deck strictly left of Dreadnought patrol (4160+240=4400 << 4780-212=4568!)
-      { x: 4160, y: 328, w: 240 },
+      { x: 4160, y: 300, w: 240 },
     ],
     enemies: [
       // Zone 1
       { zoneIdx: 0, type: 'elite', x: 560 },
       { zoneIdx: 0, type: 'heavy', x: 810 },
-      { zoneIdx: 0, type: 'rocket', x: 1000, y: 324 },
+      { zoneIdx: 0, type: 'rocket', x: 1000, y: 296 },
       { zoneIdx: 0, type: 'elite', x: 1200 },
       // Zone 2
-      { zoneIdx: 1, type: 'grenadier', x: 1620, y: 326 },
+      { zoneIdx: 1, type: 'grenadier', x: 1620, y: 298 },
       { zoneIdx: 1, type: 'heavy', x: 1850 },
-      { zoneIdx: 1, type: 'elite', x: 2110, y: 332 },
+      { zoneIdx: 1, type: 'elite', x: 2110, y: 304 },
       { zoneIdx: 1, type: 'rocket', x: 2360 },
       { zoneIdx: 1, type: 'heavy', x: 2580 },
       // Zone 3
-      { zoneIdx: 2, type: 'elite', x: 3020, y: 328 },
+      { zoneIdx: 2, type: 'elite', x: 3020, y: 300 },
       { zoneIdx: 2, type: 'heavy', x: 3240 },
-      { zoneIdx: 2, type: 'rocket', x: 3560, y: 324 },
+      { zoneIdx: 2, type: 'rocket', x: 3560, y: 296 },
       { zoneIdx: 2, type: 'grenadier', x: 3740 },
       { zoneIdx: 2, type: 'elite', x: 3890 },
       { zoneIdx: 2, type: 'heavy', x: 4000 },
@@ -635,26 +635,26 @@ export const CHAPTERS: ChapterConfig[] = [
     props: [
       // Zone 1
       { type: 'sandbag', x: 320 },
-      { type: 'intel', x: 510, y: 328, dossierId: 'ch4_intel_1' },
+      { type: 'intel', x: 510, y: 300, dossierId: 'ch4_intel_1' },
       { type: 'crate', x: 680, drop: 'ammo' },
       { type: 'barrel', x: 960 },
       // Zone 2
       { type: 'sandbag', x: 1480 },
       { type: 'barrel', x: 1740 },
-      { type: 'intel', x: 2110, y: 332, dossierId: 'ch4_intel_2' },
+      { type: 'intel', x: 2110, y: 304, dossierId: 'ch4_intel_2' },
       { type: 'crate', x: 2290, drop: 'medkit' },
       { type: 'barrel', x: 2510 },
       // Zone 3
       { type: 'sandbag', x: 2900 },
       { type: 'barrel', x: 3140 },
       { type: 'ammo', x: 3340 },
-      { type: 'intel', x: 3590, y: 324, dossierId: 'ch4_intel_3' },
+      { type: 'intel', x: 3590, y: 296, dossierId: 'ch4_intel_3' },
       { type: 'barrel', x: 3790 },
       { type: 'medkit', x: 3940 },
       // Zone 4
       { type: 'sandbag', x: 4250 },
-      { type: 'ammo', x: 4215, y: 328 },
-      { type: 'medkit', x: 4345, y: 328 },
+      { type: 'ammo', x: 4215, y: 300 },
+      { type: 'medkit', x: 4345, y: 300 },
     ],
     radios: [
       {

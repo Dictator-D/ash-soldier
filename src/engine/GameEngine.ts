@@ -272,6 +272,9 @@ export class GameEngine {
     aimAssist: true,
     smartAutoFire: false,
     floatingSticks: true,
+    quality: 'high',
+    fpsCap: 60,
+    safeAreaOffset: 0,
   };
 
   constructor(
