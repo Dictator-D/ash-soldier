@@ -1,0 +1,103 @@
+export type Lang = 'fa' | 'en';
+
+export interface LocalizedText {
+  fa: string;
+  en: string;
+}
+
+export const UI_TEXT = {
+  title: { fa: 'سرباز خاکستر', en: 'ASH SOLDIER' },
+  subtitle: { fa: 'عملیات خاکستر · نبرد تاکتیکی دو‌بعدی', en: 'OPERATION ASH · TACTICAL 2D ACTION' },
+  play: { fa: 'آغاز عملیات', en: 'DEPLOY' },
+  continue: { fa: 'ادامه از ایستگاه بازرسی', en: 'CONTINUE CHECKPOINT' },
+  chapters: { fa: 'انتخاب فصل', en: 'CHAPTERS' },
+  settings: { fa: 'تنظیمات', en: 'SETTINGS' },
+  back: { fa: 'بازگشت', en: 'BACK' },
+  resume: { fa: 'ادامه نبرد', en: 'RESUME' },
+  restartCheckpoint: { fa: 'بازگشت به ایستگاه', en: 'CHECKPOINT' },
+  restartChapter: { fa: 'شروع مجدد فصل', en: 'RESTART CHAPTER' },
+  mainMenu: { fa: 'منوی اصلی', en: 'MAIN MENU' },
+  paused: { fa: 'عملیات متوقف شد', en: 'PAUSED' },
+  gameOver: { fa: 'ارتباط قطع شد', en: 'SIGNAL LOST' },
+  chapterClear: { fa: 'بخش پاک‌سازی شد', en: 'SECTOR CLEARED' },
+  campaignVictory: { fa: 'پیروزی نهایی', en: 'VICTORY ACHIEVED' },
+  nextChapter: { fa: 'فصل بعدی', en: 'NEXT CHAPTER' },
+  retry: { fa: 'تلاش مجدد', en: 'RETRY' },
+  score: { fa: 'امتیاز', en: 'SCORE' },
+  accuracy: { fa: 'دقت تیراندازی', en: 'ACCURACY' },
+  enemiesDefeated: { fa: 'نیروهای خنثی‌شده', en: 'HOSTILES DOWN' },
+  intelFound: { fa: 'اسناد اطلاعاتی', en: 'INTEL FOUND' },
+  timeElapsed: { fa: 'زمان عملیات', en: 'TIME' },
+  chapterLabel: { fa: 'فصل', en: 'CH' },
+  jump: { fa: 'پرش', en: 'JUMP' },
+  grenade: { fa: 'نارنجک', en: 'FRAG' },
+  reload: { fa: 'خشاب', en: 'RELOAD' },
+  switchWeapon: { fa: 'سلاح', en: 'SWAP' },
+  skip: { fa: 'رد کردن', en: 'SKIP' },
+  reloading: { fa: 'در حال خشاب‌گذاری...', en: 'RELOADING...' },
+  checkpointSaved: { fa: 'ایستگاه بازرسی ذخیره شد', en: 'CHECKPOINT SAVED' },
+  intelRecovered: { fa: 'سند محرمانه بازیابی شد', en: 'INTEL RECOVERED' },
+  bossIncoming: { fa: 'هشدار: تهدید زرهی سنگین', en: 'WARNING: HEAVY ARMOR' },
+  audioEnabled: { fa: 'صدای نبرد', en: 'COMBAT AUDIO' },
+  upJumpToggle: { fa: 'پرش با حرکت جویستیک به بالا', en: 'PUSH-UP TO JUMP' },
+  forceTouchToggle: { fa: 'نمایش دائم کنترل لمسی', en: 'ALWAYS SHOW TOUCH CONTROLS' },
+  volume: { fa: 'بلندی صدا', en: 'MASTER VOLUME' },
+  aimAssistToggle: { fa: 'کمک‌نشانه تاکتیکی', en: 'TACTICAL AIM ASSIST' },
+  on: { fa: 'فعال', en: 'ON' },
+  off: { fa: 'غیرفعال', en: 'OFF' },
+  credit: {
+    fa: 'توسعه‌دهنده و کارگردان بازی: حسین حمیدی',
+    en: 'Game Director & Developer: Hossein Hamidi',
+  },
+  authorBio: {
+    fa: 'طراحی و توسعه مستقل یک اکشن تاکتیکی دوبعدی با روایت نظامی برای موبایل و وب.',
+    en: 'Independently designed and engineered 2D tactical military action shooter for mobile and web.',
+  },
+  hintDesktop: {
+    fa: 'A/D حرکت · W/Space پرش · S سنگر · ماوس نشانه و شلیک · G/راست‌کلیک نارنجک · R خشاب · Q تعویض سلاح',
+    en: 'A/D Move · W/Space Jump · S Crouch · Mouse Aim/Fire · G/RMB Frag · R Reload · Q Swap',
+  },
+  hintTouch: {
+    fa: 'چپ: حرکت/سنگر/پرش · راست: نشانه ۳۶۰° و شلیک دستی · نگه‌داشتن نارنجک: نمایش مسیر پرتاب',
+    en: 'Left: Move/Crouch/Jump · Right: 360° Aim & Manual Fire · Hold Frag: Arc Preview',
+  },
+  weapons: {
+    rifle: { fa: 'سلاح سازمانی', en: 'ASSAULT RIFLE' },
+    hmg: { fa: 'مسلسل سنگین', en: 'HEAVY MG' },
+    shotgun: { fa: 'شاتگان تاکتیکی', en: 'SHOTGUN' },
+    rpg: { fa: 'موشک‌انداز ضدزره', en: 'ANTI-ARMOR RPG' },
+  },
+  characters: {
+    arash: { fa: 'سرگرد آرش', en: 'MAJOR ARASH' },
+    rafiei: { fa: 'سرهنگ رفیعی', en: 'COLONEL RAFIEI' },
+    karran: { fa: 'ژنرال کاران', en: 'GENERAL KARRAN' },
+  },
+  phaseLabel: { fa: 'فاز', en: 'PHASE' },
+  moveLabel: { fa: 'حرکت', en: 'MOVE' },
+  aimLabel: { fa: 'نشانه', en: 'AIM' },
+  fireLabel: { fa: 'شلیک', en: 'FIRE' },
+  crouchBadge: { fa: 'سنگر', en: 'COVER' },
+  briefing: { fa: 'شرح مأموریت', en: 'BRIEFING' },
+  deployNow: { fa: 'ورود به منطقه', en: 'BEGIN ASSAULT' },
+  lockedHint: { fa: 'در دسترس با پیشروی', en: 'AVAILABLE IN CAMPAIGN' },
+  armor: { fa: 'زره', en: 'ARMOR' },
+  armory: { fa: 'تجهیزات', en: 'ARMORY' },
+  intelArchive: { fa: 'آرشیو اسناد', en: 'INTEL ARCHIVE' },
+  missionPoints: { fa: 'امتیاز تدارکات', en: 'MP' },
+  smartAutoFireToggle: { fa: 'شلیک خودکار هوشمند', en: 'SMART AUTO-FIRE' },
+  floatingSticksToggle: { fa: 'جویستیک شناور', en: 'FLOATING STICKS' },
+  replayBriefing: { fa: 'بازپخش شرح', en: 'REPLAY BRIEFING' },
+  completed: { fa: 'تکمیل‌شده', en: 'CLEARED' },
+  bestScore: { fa: 'بهترین امتیاز', en: 'BEST' },
+  earnedMp: { fa: 'امتیاز تدارکات کسب‌شده', en: 'SUPPLIES EARNED' },
+  starsEarned: { fa: 'ستاره مأموریت', en: 'STARS' },
+  audioMuted: { fa: 'بی‌صدا', en: 'MUTE' },
+  zoneLabel: { fa: 'منطقه', en: 'ZONE' },
+  goAdvance: { fa: 'پیشروی', en: 'GO' },
+  extractNow: { fa: 'تکمیل عملیات', en: 'EXTRACT' },
+  weaponUnlocked: { fa: 'سلاح جدید آزاد شد', en: 'WEAPON UNLOCKED' },
+} as const;
+
+export function t(entry: LocalizedText, lang: Lang): string {
+  return entry[lang];
+}
