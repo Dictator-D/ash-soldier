@@ -1977,3 +1977,540 @@ body,
     display: none;
   }
 }
+
+/* =========================================================
+   PHASER v4.3.0 WEBGL MOUNT, LIVING LOBBY, TABBED SETTINGS
+   & RTL PERSIAN READABILITY POLISH (Zero neon, zero emojis)
+   ========================================================= */
+.phaser-mount {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #121417;
+  touch-action: none;
+  z-index: 1;
+}
+
+.phaser-mount canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: crosshair;
+}
+
+.webgl-lost-banner {
+  position: fixed;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 90;
+  background: rgba(24, 18, 16, 0.94);
+  border: 1px solid #d4822c;
+  color: #f3e6cf;
+  padding: 8px 18px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+}
+
+/* Living Lobby over Phaser Road Scene */
+.lobby-overlay-live {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  pointer-events: auto;
+}
+
+.lobby-scrim-live {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(11, 13, 16, 0.88) 0%, rgba(11, 13, 16, 0.62) 32%, rgba(11, 13, 16, 0.08) 58%, rgba(11, 13, 16, 0.22) 100%),
+    linear-gradient(180deg, rgba(11, 13, 16, 0.42) 0%, rgba(11, 13, 16, 0) 24%, rgba(11, 13, 16, 0) 80%, rgba(11, 13, 16, 0.56) 100%);
+}
+
+.lobby-badge-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.lobby-top-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.lobby-op-chip {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #d6d2c7;
+  background: rgba(16, 19, 23, 0.82);
+  border: 1px solid rgba(168, 172, 166, 0.26);
+  padding: 5px 10px;
+  clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px);
+}
+
+.lobby-op-chip.amber {
+  color: #e6a855;
+  border-color: rgba(217, 130, 43, 0.46);
+}
+
+.lobby-rail {
+  max-width: 340px;
+  width: calc(100vw - 28px);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.lobby-rail-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.lobby-rail-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+/* Chamfered matte tactical buttons (>=44px minimum touch target on rail!) */
+.btn-tactical {
+  clip-path: polygon(7px 0, 100% 0, 100% calc(100% - 7px), calc(100% - 7px) 100%, 0 100%, 0 7px);
+}
+
+.btn-tactical:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+.btn-rail-main {
+  min-height: 48px;
+  width: 100%;
+  justify-content: center;
+  font-size: 0.96rem;
+}
+
+.btn-rail,
+.btn-rail-half {
+  min-height: 44px;
+  width: 100%;
+  justify-content: center;
+}
+
+.btn-icon {
+  min-width: 40px;
+  min-height: 40px;
+}
+
+.btn-danger {
+  background: linear-gradient(180deg, rgba(140, 44, 36, 0.92), rgba(92, 26, 22, 0.96));
+  border-color: rgba(214, 92, 78, 0.65);
+  color: #f8ecea;
+}
+
+.lobby-author-box {
+  margin-top: 4px;
+  padding: 8px 10px;
+  background: rgba(14, 16, 20, 0.72);
+  border-inline-start: 2px solid #d4822c;
+}
+
+.lobby-credit {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #e6dfd1;
+  line-height: 1.55;
+}
+
+.lobby-bio {
+  font-size: 0.71rem;
+  color: #b7b2a6;
+  line-height: 1.65;
+  margin-top: 2px;
+}
+
+.lobby-footer-bar {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+}
+
+.lobby-hint {
+  font-size: 0.72rem;
+  color: #cfc8ba;
+  background: rgba(12, 14, 18, 0.72);
+  padding: 4px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+/* Tabbed Settings Modal */
+.settings-card-tabbed {
+  width: min(560px, 94vw);
+  max-height: min(86vh, 520px);
+  display: flex;
+  flex-direction: column;
+}
+
+.settings-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  margin: 10px 0 12px;
+}
+
+.settings-tab-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 6px 8px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  font-family: inherit;
+  color: #bcb7ab;
+  background: rgba(24, 27, 32, 0.9);
+  border: 1px solid rgba(168, 172, 166, 0.22);
+  cursor: pointer;
+  clip-path: polygon(5px 0, 100% 0, 100% calc(100% - 5px), calc(100% - 5px) 100%, 0 100%, 0 5px);
+}
+
+.settings-tab-btn.active {
+  color: #f4ead6;
+  border-color: #d4822c;
+  background: linear-gradient(180deg, rgba(164, 94, 28, 0.42), rgba(34, 28, 22, 0.94));
+}
+
+.settings-body {
+  overflow-y: auto;
+  padding-inline-end: 4px;
+}
+
+.settings-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.setting-block {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 12px;
+  background: rgba(14, 16, 20, 0.65);
+  border: 1px solid rgba(168, 172, 166, 0.16);
+}
+
+.setting-row-inline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 12px;
+  background: rgba(14, 16, 20, 0.65);
+  border: 1px solid rgba(168, 172, 166, 0.16);
+  min-height: 48px;
+}
+
+.setting-label {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #e4dfd2;
+  line-height: 1.6;
+}
+
+.setting-label-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.setting-val {
+  color: #e2a24f;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.setting-note {
+  font-size: 0.74rem;
+  color: #a8a397;
+  line-height: 1.68;
+}
+
+.setting-seg-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.seg-btn {
+  flex: 1 1 90px;
+  min-height: 42px;
+}
+
+.tac-slider {
+  width: 100%;
+  accent-color: #d4822c;
+  height: 24px;
+}
+
+.setting-danger-zone {
+  border-color: rgba(184, 61, 50, 0.38);
+}
+
+.confirm-inline-box {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px;
+  background: rgba(68, 22, 18, 0.45);
+  border: 1px solid rgba(214, 92, 78, 0.52);
+}
+
+.confirm-inline-text {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.78rem;
+  color: #f4d6d2;
+  line-height: 1.65;
+}
+
+.confirm-inline-actions {
+  display: flex;
+  gap: 8px;
+}
+
+/* Slim RTL-friendly scrollbars + text area readability */
+.rtl-scroll::-webkit-scrollbar {
+  width: 5px;
+}
+.rtl-scroll::-webkit-scrollbar-track {
+  background: rgba(14, 16, 20, 0.5);
+}
+.rtl-scroll::-webkit-scrollbar-thumb {
+  background: rgba(168, 152, 128, 0.38);
+}
+
+.modal-card textarea,
+.modal-card input[type='text'] {
+  background: #14171c;
+  color: #eceae2;
+  border: 1px solid rgba(168, 172, 166, 0.28);
+  padding: 8px 10px;
+  font-family: inherit;
+  line-height: 1.65;
+}
+.modal-card textarea:focus,
+.modal-card input[type='text']:focus {
+  outline: none;
+  border-color: #d4822c;
+}
+
+/* Compact Chapter Select & Modals */
+.modal-title-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.modal-title-accent {
+  width: 4px;
+  height: 18px;
+  background: #d4822c;
+}
+.chapters-card {
+  width: min(740px, 95vw);
+  max-height: min(86vh, 480px);
+  display: flex;
+  flex-direction: column;
+}
+.chapter-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  overflow-y: auto;
+  padding-inline-end: 4px;
+}
+.chapter-tile {
+  display: flex;
+  flex-direction: column;
+  text-align: start;
+  background: rgba(20, 23, 28, 0.92);
+  border: 1px solid rgba(168, 172, 166, 0.22);
+  color: #eceae2;
+  padding: 0;
+  cursor: pointer;
+  overflow: hidden;
+  font-family: inherit;
+  clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+}
+.chapter-tile:hover {
+  border-color: #d4822c;
+}
+.chapter-thumb {
+  height: 76px;
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 6px 8px;
+  position: relative;
+}
+.chapter-code-badge {
+  background: rgba(12, 14, 18, 0.85);
+  color: #e6a855;
+  border: 1px solid rgba(217, 130, 43, 0.5);
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 2px 6px;
+}
+.chapter-stars {
+  display: inline-flex;
+  gap: 2px;
+  background: rgba(12, 14, 18, 0.75);
+  padding: 2px 5px;
+}
+.chapter-info {
+  padding: 8px 10px;
+}
+.chapter-name {
+  font-size: 0.9rem;
+  font-weight: 700;
+  margin-bottom: 3px;
+}
+.chapter-meta {
+  font-size: 0.72rem;
+  color: #b4afa2;
+  line-height: 1.55;
+}
+.compact-card {
+  width: min(360px, 92vw);
+}
+.modal-btn-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 12px;
+}
+.modal-btn-stack .btn-tactical {
+  min-height: 44px;
+  width: 100%;
+}
+.danger-text {
+  color: #d65c4e;
+}
+.stat-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 8px;
+}
+.stat-cell {
+  background: rgba(14, 16, 20, 0.72);
+  border: 1px solid rgba(168, 172, 166, 0.2);
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+.stat-k {
+  font-size: 0.7rem;
+  color: #aba698;
+}
+.stat-v {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #e6a855;
+}
+
+/* HUD weapon readout + crisp toast */
+.hud-weapon-card {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(16, 19, 24, 0.86);
+  border: 1px solid rgba(168, 172, 166, 0.28);
+  padding: 4px 10px;
+  clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px);
+}
+.hud-weapon-icon {
+  height: 20px;
+  width: auto;
+  object-fit: contain;
+}
+.hud-ammo-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  line-height: 1.1;
+}
+.hud-ammo-num {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #ece8de;
+  white-space: nowrap;
+}
+.hud-frag-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 0.7rem;
+  color: #e2a24f;
+}
+.hud-toast {
+  position: fixed;
+  top: 56px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 30;
+  background: rgba(16, 19, 23, 0.9);
+  border: 1px solid rgba(217, 130, 43, 0.55);
+  color: #f3ead6;
+  padding: 5px 14px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+@media (max-height: 460px) {
+  .lobby-rail {
+    max-width: 280px;
+    gap: 6px;
+  }
+  .lobby-title {
+    font-size: 1.7rem;
+    margin: 0;
+  }
+  .lobby-subtitle {
+    margin: 0;
+    font-size: 0.74rem;
+  }
+  .lobby-author-box {
+    padding: 5px 8px;
+  }
+  .lobby-bio {
+    display: none;
+  }
+  .chapter-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .chapter-thumb {
+    height: 54px;
+  }
+  .chapter-meta {
+    display: none;
+  }
+  .settings-card-tabbed {
+    max-height: 92vh;
+  }
+}

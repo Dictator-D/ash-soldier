@@ -103,4 +103,7 @@ export interface ControlSettings {
   aimAssist: boolean;
   smartAutoFire: boolean;
   floatingSticks: boolean;
+  quality: 'ultra' | 'high' | 'balanced';
+  fpsCap: 60 | 30;
+  safeAreaOffset: number;
 }

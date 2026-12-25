@@ -1,19 +1,26 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { ArrowUp, Crosshair, RefreshCw } from 'lucide-react';
-import type { GameEngine } from '../engine/GameEngine';
 import { UI_TEXT, t, type Lang } from '../config/i18n';
 import { WEAPONS, type WeaponId } from '../config/weapons';
 import { ASSET_MANIFEST } from '../data/assetManifest';
+import type { InputState } from '../types/game';
 import { FragGrenadeIcon } from './Icons';
 
+export interface TouchInputSink {
+  setTouchInput: (partial: Partial<InputState>) => void;
+  flushInputs: () => void;
+  unlockAudio: () => void;
+}
+
 interface TouchControlsProps {
-  engine: GameEngine;
+  sink: TouchInputSink;
   lang: Lang;
   weapon: WeaponId;
   unlockedCount: number;
   grenades: number;
   upJump: boolean;
   floatingSticks: boolean;
+  safeAreaOffset?: number;
   resetSignal: number;
 }
 
@@ -21,13 +28,14 @@ const STICK_RADIUS = 126;
 const MAX_R = 44;
 
 export const TouchControls: React.FC<TouchControlsProps> = ({
-  engine,
+  sink,
   lang,
   weapon,
   unlockedCount,
   grenades,
   upJump,
   floatingSticks,
+  safeAreaOffset = 0,
   resetSignal,
 }) => {
   const [leftOrigin, setLeftOrigin] = useState<{ x: number; y: number } | null>(null);
@@ -48,6 +56,9 @@ export const TouchControls: React.FC<TouchControlsProps> = ({
   const rightOriginRef = useRef<{ x: number; y: number } | null>(null);
   const fireStart = useRef({ x: 0, y: 0 });
   const grenStart = useRef({ x: 0, y: 0 });
+  const aimAngleRef = useRef(0);
+  const aimActiveRef = useRef(false);
+  const jumpHeldRef = useRef(false);
 
   const flushAll = () => {
     leftPtr.current = null;
@@ -57,6 +68,8 @@ export const TouchControls: React.FC<TouchControlsProps> = ({
     grenPtr.current = null;
     leftOriginRef.current = null;
     rightOriginRef.current = null;
+    aimActiveRef.current = false;
+    jumpHeldRef.current = false;
     setLeftOrigin(null);
     setLeftOffset({ x: 0, y: 0 });
     setRightOrigin(null);
@@ -65,11 +78,12 @@ export const TouchControls: React.FC<TouchControlsProps> = ({
     setFireBtnActive(false);
     setJumpActive(false);
     setGrenadeDragging(false);
-    engine.flushInputState();
+    sink.flushInputs();
   };
 
   useEffect(() => {
     flushAll();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [resetSignal]);
 
   const clampOrigin = (x: number, y: number, side: 'left' | 'right') => {
@@ -78,8 +92,8 @@ export const TouchControls: React.FC<TouchControlsProps> = ({
     const vh = window.innerHeight;
     const cx =
       side === 'left'
-        ? Math.max(pad, Math.min(vw * 0.36, x))
-        : Math.max(vw * 0.62, Math.min(vw - pad, x));
+        ? Math.max(pad + safeAreaOffset, Math.min(vw * 0.36, x))
+        : Math.max(vw * 0.62, Math.min(vw - pad - safeAreaOffset, x));
     const cy = Math.max(vh * 0.44, Math.min(vh - pad, y));
     return { x: cx, y: cy };
   };
@@ -97,14 +111,18 @@ export const TouchControls: React.FC<TouchControlsProps> = ({
     setLeftOffset({ x: dx, y: dy });
     const nx = dx / MAX_R;
     const ny = dy / MAX_R;
-    engine.input.moveX = Math.abs(nx) < 0.14 ? 0 : nx;
-    engine.input.moveY = ny;
-    engine.input.crouchHeld = ny > 0.55;
+    const patch: Partial<InputState> = {
+      moveX: Math.abs(nx) < 0.14 ? 0 : nx,
+      moveY: ny,
+      crouchHeld: ny > 0.55,
+    };
     if (upJump) {
       const wantJump = ny < -0.58;
-      if (wantJump && !engine.input.jumpHeld) engine.input.jumpJustPressed = true;
-      engine.input.jumpHeld = wantJump;
+      if (wantJump && !jumpHeldRef.current) patch.jumpJustPressed = true;
+      jumpHeldRef.current = wantJump;
+      patch.jumpHeld = wantJump;
     }
+    sink.setTouchInput(patch);
   };
 
   const applyRightVec = (clientX: number, clientY: number) => {
@@ -119,21 +137,24 @@ export const TouchControls: React.FC<TouchControlsProps> = ({
     }
     setRightOffset({ x: dx, y: dy });
     const mag = Math.min(1, len / MAX_R);
-    engine.input.aimMagnitude = mag;
+    const patch: Partial<InputState> = { aimMagnitude: mag };
     if (mag >= 0.16) {
-      engine.input.aimActive = true;
-      engine.input.aimAngle = Math.atan2(dy, dx);
+      aimActiveRef.current = true;
+      aimAngleRef.current = Math.atan2(dy, dx);
+      patch.aimActive = true;
+      patch.aimAngle = aimAngleRef.current;
     }
     const isStickFire = mag > 0.62;
     setAimFiring(isStickFire);
-    engine.input.firing = isStickFire || firePtr.current !== null;
+    patch.firing = isStickFire || firePtr.current !== null;
+    sink.setTouchInput(patch);
   };
 
   const onLeftQuadDown = (e: React.PointerEvent<HTMLDivElement>) => {
     if ((e.target as HTMLElement).closest('button')) return;
     if (leftPtr.current !== null) return;
     e.stopPropagation();
-    engine.audio.unlock();
+    sink.unlockAudio();
     leftPtr.current = e.pointerId;
     e.currentTarget.setPointerCapture(e.pointerId);
 
@@ -161,17 +182,19 @@ export const TouchControls: React.FC<TouchControlsProps> = ({
     leftOriginRef.current = null;
     setLeftOrigin(null);
     setLeftOffset({ x: 0, y: 0 });
-    engine.input.moveX = 0;
-    engine.input.moveY = 0;
-    engine.input.crouchHeld = false;
-    if (upJump) engine.input.jumpHeld = false;
+    const patch: Partial<InputState> = { moveX: 0, moveY: 0, crouchHeld: false };
+    if (upJump) {
+      jumpHeldRef.current = false;
+      patch.jumpHeld = false;
+    }
+    sink.setTouchInput(patch);
   };
 
   const onRightQuadDown = (e: React.PointerEvent<HTMLDivElement>) => {
     if ((e.target as HTMLElement).closest('button')) return;
     if (rightPtr.current !== null) return;
     e.stopPropagation();
-    engine.audio.unlock();
+    sink.unlockAudio();
     rightPtr.current = e.pointerId;
     e.currentTarget.setPointerCapture(e.pointerId);
 
@@ -200,21 +223,24 @@ export const TouchControls: React.FC<TouchControlsProps> = ({
     setRightOrigin(null);
     setRightOffset({ x: 0, y: 0 });
     setAimFiring(false);
-    engine.input.aimMagnitude = 0;
-    engine.input.firing = firePtr.current !== null;
-    if (firePtr.current === null) engine.input.aimActive = false;
+    const keepFire = firePtr.current !== null;
+    if (!keepFire) aimActiveRef.current = false;
+    sink.setTouchInput({
+      aimMagnitude: 0,
+      firing: keepFire,
+      aimActive: keepFire ? aimActiveRef.current : false,
+    });
   };
 
-  // Large dedicated manual Fire button supporting tap bursts AND hold-and-drag 360° aiming!
   const onFireDown = (e: React.PointerEvent<HTMLButtonElement>) => {
     e.stopPropagation();
-    engine.audio.unlock();
+    sink.unlockAudio();
     firePtr.current = e.pointerId;
     fireStart.current = { x: e.clientX, y: e.clientY };
     e.currentTarget.setPointerCapture(e.pointerId);
     setFireBtnActive(true);
-    engine.input.firing = true;
-    engine.input.aimActive = true;
+    aimActiveRef.current = true;
+    sink.setTouchInput({ firing: true, aimActive: true });
   };
 
   const onFireMove = (e: React.PointerEvent<HTMLButtonElement>) => {
@@ -222,8 +248,9 @@ export const TouchControls: React.FC<TouchControlsProps> = ({
     const dx = e.clientX - fireStart.current.x;
     const dy = e.clientY - fireStart.current.y;
     if (Math.hypot(dx, dy) > 10) {
-      engine.input.aimActive = true;
-      engine.input.aimAngle = Math.atan2(dy, dx);
+      aimActiveRef.current = true;
+      aimAngleRef.current = Math.atan2(dy, dx);
+      sink.setTouchInput({ aimActive: true, aimAngle: aimAngleRef.current });
     }
   };
 
@@ -231,37 +258,40 @@ export const TouchControls: React.FC<TouchControlsProps> = ({
     if (firePtr.current !== e.pointerId) return;
     firePtr.current = null;
     setFireBtnActive(false);
-    engine.input.firing = aimFiring;
+    sink.setTouchInput({ firing: aimFiring });
   };
 
   const onJumpDown = (e: React.PointerEvent<HTMLButtonElement>) => {
     e.stopPropagation();
-    engine.audio.unlock();
+    sink.unlockAudio();
     jumpPtr.current = e.pointerId;
     e.currentTarget.setPointerCapture(e.pointerId);
     setJumpActive(true);
-    engine.input.jumpHeld = true;
-    engine.input.jumpJustPressed = true;
+    jumpHeldRef.current = true;
+    sink.setTouchInput({ jumpHeld: true, jumpJustPressed: true });
   };
 
   const onJumpUp = (e: React.PointerEvent<HTMLButtonElement>) => {
     if (jumpPtr.current !== null && jumpPtr.current !== e.pointerId) return;
     jumpPtr.current = null;
     setJumpActive(false);
-    engine.input.jumpHeld = false;
+    jumpHeldRef.current = false;
+    sink.setTouchInput({ jumpHeld: false });
   };
 
   const onGrenadeDown = (e: React.PointerEvent<HTMLButtonElement>) => {
     e.stopPropagation();
-    engine.audio.unlock();
+    sink.unlockAudio();
     if (grenades <= 0) return;
     grenPtr.current = e.pointerId;
     grenStart.current = { x: e.clientX, y: e.clientY };
     e.currentTarget.setPointerCapture(e.pointerId);
     setGrenadeDragging(true);
-    engine.input.grenadePreviewActive = true;
-    engine.input.grenadeAimAngle = engine.input.aimActive ? engine.input.aimAngle : -0.46;
-    engine.input.grenadeAimPower = 0.72;
+    sink.setTouchInput({
+      grenadePreviewActive: true,
+      grenadeAimAngle: aimActiveRef.current ? aimAngleRef.current : -0.46,
+      grenadeAimPower: 0.72,
+    });
   };
 
   const onGrenadeMove = (e: React.PointerEvent<HTMLButtonElement>) => {
@@ -270,8 +300,10 @@ export const TouchControls: React.FC<TouchControlsProps> = ({
     const dy = grenStart.current.y - e.clientY;
     const dist = Math.hypot(dx, dy);
     if (dist > 14) {
-      engine.input.grenadeAimAngle = Math.atan2(-Math.abs(dy) - 18, Math.abs(dx) < 2 ? 1 : dx);
-      engine.input.grenadeAimPower = Math.max(0.28, Math.min(1, dist / 95));
+      sink.setTouchInput({
+        grenadeAimAngle: Math.atan2(-Math.abs(dy) - 18, Math.abs(dx) < 2 ? 1 : dx),
+        grenadeAimPower: Math.max(0.28, Math.min(1, dist / 95)),
+      });
     }
   };
 
@@ -279,17 +311,21 @@ export const TouchControls: React.FC<TouchControlsProps> = ({
     if (grenPtr.current !== e.pointerId) return;
     grenPtr.current = null;
     setGrenadeDragging(false);
-    engine.input.grenadeJustPressed = true;
+    sink.setTouchInput({ grenadeJustPressed: true });
     requestAnimationFrame(() => {
-      engine.input.grenadePreviewActive = false;
+      sink.setTouchInput({ grenadePreviewActive: false });
     });
   };
 
   const wUrl = ASSET_MANIFEST[WEAPONS[weapon].assetKey].url;
 
   return (
-    <div className="touch-layer" aria-hidden={false} dir="ltr">
-      {/* Floating Quadrant Capture Zones (strictly below buttons in z-index!) */}
+    <div
+      className="touch-layer"
+      aria-hidden={false}
+      dir="ltr"
+      style={{ paddingLeft: safeAreaOffset, paddingRight: safeAreaOffset }}
+    >
       <div
         className="stick-quadrant stick-quadrant-left"
         onPointerDown={onLeftQuadDown}
@@ -343,7 +379,6 @@ export const TouchControls: React.FC<TouchControlsProps> = ({
         </div>
       </div>
 
-      {/* Explicit Action Buttons ABOVE capture quadrants (>=14px edge-to-edge gap!) */}
       <button
         type="button"
         className={`tac-action-btn tac-btn-jump ${jumpActive ? 'active' : ''}`}
@@ -356,7 +391,6 @@ export const TouchControls: React.FC<TouchControlsProps> = ({
         <span>{t(UI_TEXT.jump, lang)}</span>
       </button>
 
-      {/* Large Dedicated Manual Fire Button (Tap burst OR Hold-and-Drag 360° aim!) */}
       <button
         type="button"
         className={`tac-action-btn tac-btn-fire ${fireBtnActive ? 'active' : ''}`}
@@ -392,8 +426,8 @@ export const TouchControls: React.FC<TouchControlsProps> = ({
         style={{ opacity: unlockedCount <= 1 ? 0.78 : 1 }}
         onPointerDown={(e) => {
           e.stopPropagation();
-          engine.audio.unlock();
-          engine.input.weaponSwitchJustPressed = true;
+          sink.unlockAudio();
+          sink.setTouchInput({ weaponSwitchJustPressed: true });
         }}
       >
         <img src={wUrl} alt={weapon} className="btn-weapon-img" draggable={false} />
@@ -406,8 +440,8 @@ export const TouchControls: React.FC<TouchControlsProps> = ({
         aria-label={t(UI_TEXT.reload, lang)}
         onPointerDown={(e) => {
           e.stopPropagation();
-          engine.audio.unlock();
-          engine.input.reloadJustPressed = true;
+          sink.unlockAudio();
+          sink.setTouchInput({ reloadJustPressed: true });
         }}
       >
         <RefreshCw size={15} />

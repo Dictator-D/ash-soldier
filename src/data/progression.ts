@@ -1,6 +1,8 @@
 // Versioned localStorage persistence for campaign progress, intel dossiers, armory upgrades, and settings.
+// Resilient schema validation & quota protection ensure corrupted storage never crashes boot.
 
 export type ChapterSaveId = 'op01' | 'op02' | 'op03' | 'op04';
+export type QualityTier = 'ultra' | 'high' | 'balanced';
 
 export interface ChapterProgress {
   completed: boolean;
@@ -27,6 +29,9 @@ export interface SaveSettings {
   forceTouch: boolean;
   upJump: boolean;
   aimAssist: boolean;
+  quality: QualityTier;
+  fpsCap: 60 | 30;
+  safeAreaOffset: number; // 0..36 px horizontal extra inset for notched phones
 }
 
 export interface SaveDataV2 {
@@ -83,6 +88,9 @@ export function createDefaultSave(): SaveDataV2 {
       forceTouch: false,
       upJump: false,
       aimAssist: true,
+      quality: 'high',
+      fpsCap: 60,
+      safeAreaOffset: 0,
     },
   };
 }
@@ -102,6 +110,11 @@ function parseChapterProgress(raw: unknown): ChapterProgress {
     stars: clampInt(o.stars, 0, 3, 0),
     briefingSeen: Boolean(o.briefingSeen),
   };
+}
+
+function parseQuality(raw: unknown): QualityTier {
+  if (raw === 'ultra' || raw === 'high' || raw === 'balanced') return raw;
+  return 'high';
 }
 
 export function loadSaveData(): SaveDataV2 {
@@ -162,9 +175,18 @@ export function loadSaveData(): SaveDataV2 {
         forceTouch: Boolean(sRaw.forceTouch),
         upJump: Boolean(sRaw.upJump),
         aimAssist: typeof sRaw.aimAssist === 'boolean' ? sRaw.aimAssist : true,
+        quality: parseQuality(sRaw.quality),
+        fpsCap: sRaw.fpsCap === 30 ? 30 : 60,
+        safeAreaOffset: clampInt(sRaw.safeAreaOffset, 0, 36, 0),
       },
     };
   } catch {
+    // Self-heal corrupted payload cleanly without crashing boot
+    try {
+      window.localStorage.setItem(SAVE_KEY, JSON.stringify(def));
+    } catch {
+      // ignore storage quota errors
+    }
     return def;
   }
 }
@@ -178,12 +200,19 @@ export function persistSaveData(data: SaveDataV2): void {
   }
 }
 
+export function resetSaveData(preserveLang?: 'fa' | 'en'): SaveDataV2 {
+  const fresh = createDefaultSave();
+  if (preserveLang) fresh.settings.lang = preserveLang;
+  persistSaveData(fresh);
+  return fresh;
+}
+
 export interface ArmoryUpgradeSpec {
   key: ArmoryUpgradeKey;
-  costs: readonly [number, number, number]; // Tier 1, Tier 2, Tier 3 MP cost (tuned so OP-01 buys 1-2 Tier 1!)
+  costs: readonly [number, number, number];
   title: { fa: string; en: string };
   statLabel: { fa: string; en: string };
-  tierLabels: readonly [string, string, string, string]; // Tier 0..3 value preview
+  tierLabels: readonly [string, string, string, string];
 }
 
 export const ARMORY_UPGRADES: readonly ArmoryUpgradeSpec[] = [
